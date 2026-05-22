@@ -1,0 +1,143 @@
+2.Explain the difference between BrowserRouter, Route, Link, and Switch
+components in React Router.
+
+Ans:
+    In React Router, components like BrowserRouter, Route, Link, and Switch (React Router v5) are used to create navigation in a React application.
+
+    Here’s the difference between them:
+
+1. BrowserRouter
+
+BrowserRouter is the main router component that wraps your entire application.
+
+It enables routing using the browser’s history API.
+
+Purpose
+
+Keeps the UI in sync with the URL.
+Provides routing functionality to all child components.
+Example
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import App from "./App";
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+
+root.render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);
+
+Important Point
+
+Without BrowserRouter, routing will not work.
+
+2. Route
+
+Route is used to define which component should render for a specific URL path.
+
+Purpose
+
+Maps a URL path to a React component.
+Example
+import { Route } from "react-router-dom";
+import Home from "./Home";
+import About from "./About";
+
+function App() {
+  return (
+    <>
+      <Route path="/" exact component={Home} />
+      <Route path="/about" component={About} />
+    </>
+  );
+}
+
+Explanation
+/ → renders Home
+/about → renders About
+3. Link
+
+Link is used for navigation between pages without reloading the browser.
+
+Purpose
+
+Creates navigation links in React applications.
+Prevents full page refresh.
+Example
+import { Link } from "react-router-dom";
+
+function Navbar() {
+  return (
+    <>
+      <Link to="/">Home</Link>
+      <Link to="/about">About</Link>
+    </>
+  );
+}
+
+Difference from <a> tag
+<a> reloads the page.
+Link changes routes without refreshing.
+
+4. Switch (React Router v5)
+
+Switch renders only the first matching Route.
+
+Purpose
+Prevents multiple routes from rendering at the same time.
+Example
+import { Switch, Route } from "react-router-dom";
+
+function App() {
+  return (
+    <Switch>
+      <Route path="/" exact component={Home} />
+      <Route path="/about" component={About} />
+    </Switch>
+  );
+}
+
+Why Use Switch?
+
+Without Switch, multiple matching routes may render.
+
+Example:
+
+/about
+Also matches /
+
+So both components may render accidentally.
+
+Switch fixes this by rendering only the first matched route.
+
+React Router v6 Update
+
+In React Router v6:
+
+Switch was replaced with Routes.
+
+Example:
+
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+Quick Comparison Table
+
+Component	            Purpose
+BrowserRouter	    Enables routing in the app
+Route	            Renders component for a URL path
+Link	            Navigates between pages
+Switch	            Renders only first matching route (v5)

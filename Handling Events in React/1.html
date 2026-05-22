@@ -1,0 +1,102 @@
+1: How are events handled in React compared to vanilla JavaScript? Explain the
+concept of synthetic events
+
+Ans:
+    In vanilla JavaScript, events are handled directly using methods like addEventListener().
+    In React, events are handled using JSX event attributes such as onClick, onChange, etc.
+
+*Vanilla JavaScript Event Handling
+    const button = document.getElementById("btn");
+
+    button.addEventListener("click", function () {
+        console.log("Button clicked");
+    });
+
+Here, the event listener is attached directly to the DOM element.
+
+*React Event Handling
+
+function App() {
+  const handleClick = () => {
+    console.log("Button clicked");
+  };
+
+  return (
+    <button onClick={handleClick}>
+      Click Me
+    </button>
+  );
+}
+
+
+Differences from Vanilla JavaScript
+
+Vanilla JavaScript	                             React
+
+Uses addEventListener()	                        Uses JSX event props like onClick
+HTML uses lowercase events (onclick)	        React uses camelCase (onClick)
+Manual DOM manipulation	                        React updates UI automatically using state
+Works directly with browser events	            Uses Synthetic Events
+
+
+*Synthetic Events in React
+
+React uses a system called Synthetic Events.
+
+A Synthetic Event is a wrapper around the browser’s native event.
+It provides:
+
+    Cross-browser compatibility
+    Same behavior across all browsers
+    Better performance through event delegation
+
+Example:
+
+function App() {
+
+  const handleClick = (event) => {
+    console.log(event);
+    console.log(event.type);
+  };
+
+  return (
+    <button onClick={handleClick}>
+      Click Me
+    </button>
+  );
+}
+
+Here, event is not the raw browser event.
+It is a React SyntheticEvent object.
+
+
+Advantages of Synthetic Events
+
+1.Cross-browser support
+    React normalizes event behavior so developers don’t worry about browser differences.
+2.Consistent API
+    Events behave the same in all browsers.
+3.Better Performance
+    React uses event delegation, attaching fewer event listeners to improve efficiency.
+
+
+Example Comparison
+
+JavaScript
+
+input.addEventListener("change", function(e) {
+   console.log(e.target.value);
+});
+
+React
+
+function App() {
+
+  const handleChange = (e) => {
+    console.log(e.target.value);
+  };
+
+  return (
+    <input type="text" onChange={handleChange} />
+  );
+}

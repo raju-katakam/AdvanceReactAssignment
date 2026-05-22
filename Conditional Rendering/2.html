@@ -1,0 +1,82 @@
+2: Explain how if-else, ternary operators, and && (logical AND) are used in JSX
+for conditional rendering.
+Ans:
+
+In React JSX, conditional rendering is used to show different UI elements based on conditions. Common ways are:
+
+1. Using if-else
+
+if-else is usually used outside the return() statement to decide what should be rendered.
+
+function UserGreeting(props) {
+  if (props.isLoggedIn) {
+    return <h1>Welcome User!</h1>;
+  } else {
+    return <h1>Please Login</h1>;
+  }
+}
+How it works:
+If isLoggedIn is true, it displays Welcome User!
+Otherwise, it displays Please Login
+2. Using Ternary Operator (condition ? true : false)
+
+The ternary operator is useful for simple inline conditions inside JSX.
+
+function App() {
+  const isLoggedIn = true;
+
+  return (
+    <div>
+      {isLoggedIn ? <h1>Welcome Back!</h1> : <h1>Please Sign In</h1>}
+    </div>
+  );
+}
+Syntax:
+condition ? expression1 : expression2
+How it works:
+If condition is true → first expression renders
+If condition is false → second expression renders
+3. Using && (Logical AND)
+
+&& is used when you want to render something only if the condition is true.
+
+function App() {
+  const hasMessage = true;
+
+  return (
+    <div>
+      {hasMessage && <h2>You have new messages!</h2>}
+    </div>
+  );
+}
+
+How it works:
+If hasMessage is true, the message is displayed
+If false, nothing is rendered
+
+Comparison
+
+Method	                    Best Use
+if-else	                Multiple conditions or complex logic
+Ternary Operator	    Simple inline true/false rendering
+&& Operator	            Render only when condition is true
+
+Example Combining All Methods
+function Dashboard() {
+  const isLoggedIn = true;
+  const isAdmin = true;
+
+  if (!isLoggedIn) {
+    return <h1>Please Login</h1>;
+  }
+
+  return (
+    <div>
+      <h1>Welcome User</h1>
+
+      {isAdmin ? <p>Admin Panel</p> : <p>User Panel</p>}
+
+      {isAdmin && <button>Manage Users</button>}
+    </div>
+  );
+}

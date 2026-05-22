@@ -1,0 +1,133 @@
+3: What is useReducer ? How we use in react app?
+
+  Ans:
+    useReducer is a React Hook used for managing complex state logic in functional components.
+        It is an alternative to useState.
+
+        You mainly use useReducer when:
+
+        State has multiple related values
+        State updates depend on previous state
+        Complex logic is needed
+        You want cleaner and more scalable state management
+
+Syntax:
+        const [state, dispatch] = useReducer(reducer, initialState)
+
+Parameters
+
+    Parameter	                Description
+
+    reducer	            Function that updates the state
+    initialState	    Initial value of state
+
+    Returns
+
+    Value	                Description
+    state	            Current state
+    dispatch	        Function used to trigger actions
+
+
+Reducer Function
+
+A reducer is a function that decides how state changes.
+
+    function reducer(state, action) {
+    switch (action.type) {
+        case "increment":
+        return { count: state.count + 1 }
+
+        case "decrement":
+        return { count: state.count - 1 }
+
+        default:
+        return state
+    }
+    }
+
+Example: Counter App using useReducer
+
+    import React, { useReducer } from "react"
+
+const initialState = { count: 0 }
+
+function reducer(state, action) {
+  switch (action.type) {
+    case "increment":
+      return { count: state.count + 1 }
+
+    case "decrement":
+      return { count: state.count - 1 }
+
+    case "reset":
+      return initialState
+
+    default:
+      return state
+  }
+}
+
+function Counter() {
+  const [state, dispatch] = useReducer(reducer, initialState)
+
+    return (
+        <div>
+        <h2>Count: {state.count}</h2>
+
+        <button onClick={() => dispatch({ type: "increment" })}>
+            Increment
+        </button>
+
+        <button onClick={() => dispatch({ type: "decrement" })}>
+            Decrement
+        </button>
+
+        <button onClick={() => dispatch({ type: "reset" })}>
+            Reset
+        </button>
+        </div>
+    )
+    }
+
+    export default Counter
+
+
+How dispatch() Works
+
+        dispatch({ type: "increment" })
+        dispatch() sends an action object
+        Reducer receives the action
+        Reducer updates the state based on action.type
+
+useState vs useReducer
+
+useState	                 useReducer
+Simple state management	    Complex state management
+Easy for small components	Better for large components
+Direct state updates	    Uses actions and reducer
+Less boilerplate	        More structured
+
+When to Use useReducer
+
+Use useReducer when:
+
+    Multiple state values are connected
+    State transitions are complex
+    Managing forms
+    Shopping cart logic
+    Authentication state
+    Todo applications
+
+
+Advantages of useReducer
+
+  Better organized code
+  Easier debugging
+  Predictable state updates
+  Good for large applications
+  Similar to Redux pattern
+
+
+Important Point
+
+  If state logic becomes complicated, prefer useReducer over useState.

@@ -1,0 +1,130 @@
+5. What’s the Difference between the useCallback & useMemo Hooks?
+  Ans:
+    useCallback and useMemo are React performance optimization hooks.
+        Both help avoid unnecessary work during re-renders, but they are used for different things.
+    
+1. useCallback
+
+useCallback memoizes a function.
+
+It returns the same function reference unless dependencies change.
+
+Syntax
+const memoizedFunction = useCallback(() => {
+  // function logic
+}, [dependencies]);
+Example
+import React, { useState, useCallback } from "react";
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  const handleClick = useCallback(() => {
+    console.log("Button clicked");
+  }, []);
+
+  return (
+    <div>
+      <h2>{count}</h2>
+
+      <button onClick={() => setCount(count + 1)}>
+        Increment
+      </button>
+
+      <button onClick={handleClick}>
+        Click Me
+      </button>
+    </div>
+  );
+}
+
+export default App;
+
+Why use it?
+
+Without useCallback, a new function is created on every render.
+
+This is useful when:
+
+Passing functions to child components
+Using React.memo
+Preventing unnecessary re-renders
+
+2. useMemo
+
+useMemo memoizes a computed value.
+
+It recalculates the value only when dependencies change.
+
+Syntax
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation();
+}, [dependencies]);
+Example
+import React, { useState, useMemo } from "react";
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  const squaredValue = useMemo(() => {
+    console.log("Calculating...");
+    return count * count;
+  }, [count]);
+
+  return (
+    <div>
+      <h2>Count: {count}</h2>
+      <h2>Square: {squaredValue}</h2>
+
+      <button onClick={() => setCount(count + 1)}>
+        Increment
+      </button>
+    </div>
+  );
+}
+
+export default App;
+
+Why use it?
+
+Useful for:
+
+    Expensive calculations
+    Filtering/sorting large arrays
+    Avoiding recalculation on every render
+
+Main Difference
+
+Feature	        useCallback	                 useMemo
+Memoizes	    Function	                  Value
+Returns	        Cached function	             Cached result
+Used for	    Event handlers / callbacks	 Expensive calculations
+Prevents	Function recreation	Value recalculation
+Simple Memory Trick
+useCallback → caches a function
+useMemo → caches a value
+Relationship Between Them
+
+useCallback is actually similar to:
+
+useMemo(() => fn, deps)
+
+So:
+
+const memoizedFn = useCallback(fn, deps);
+
+is equivalent to:
+
+const memoizedFn = useMemo(() => fn, deps);
+
+When NOT to Use Them
+
+    Do not overuse these hooks.
+
+    Using them unnecessarily can:
+
+    Make code harder to read
+    Add extra memory usage
+    Sometimes reduce performance
+
+Use them only when there is a real performance issue.

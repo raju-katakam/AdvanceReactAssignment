@@ -1,0 +1,149 @@
+ 4: What is the purpose of useCallback & useMemo Hooks?
+  Ans:
+    useCallback() and useMemo() are React Hooks used for performance optimization.
+            They help prevent unnecessary re-renders and expensive calculations.
+
+1. useCallback()
+
+useCallback() memoizes a function so that the same function instance is reused between renders.
+
+Syntax
+
+    const memoizedFunction = useCallback(() => {
+    // function logic
+    }, [dependencies]);
+
+Why use useCallback()?
+
+    In React, functions are recreated on every render.
+
+Sometimes this causes:
+
+    unnecessary child component re-renders
+    performance issues
+
+useCallback() prevents this by caching the function.
+
+Example
+
+import React, { useState, useCallback } from "react";
+
+function Child({ handleClick }) {
+  console.log("Child Rendered");
+
+  return (
+    <button onClick={handleClick}>
+      Click Me
+    </button>
+  );
+}
+
+export default function App() {
+  const [count, setCount] = useState(0);
+
+  const handleClick = useCallback(() => {
+    console.log("Button Clicked");
+  }, []);
+
+  return (
+    <div>
+      <h2>Count: {count}</h2>
+
+      <button onClick={() => setCount(count + 1)}>
+        Increment
+      </button>
+
+      <Child handleClick={handleClick} />
+    </div>
+  );
+}
+
+Benefit
+
+Without useCallback():
+
+    handleClick gets recreated on every render.
+
+With useCallback():
+
+    same function reference is reused.
+    child component avoids unnecessary re-render.
+
+
+2. useMemo()
+
+useMemo() memoizes a calculated value.
+
+It stores the result of an expensive computation and recalculates only when dependencies change.
+
+Syntax
+
+const memoizedValue = useMemo(() => {
+   return expensiveCalculation();
+}, [dependencies]);
+
+Why use useMemo()?
+
+Useful when:
+
+    calculations are expensive
+    large data filtering/sorting
+    avoiding repeated computations
+
+Example
+
+import React, { useState, useMemo } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  const [number, setNumber] = useState(5);
+
+  const factorial = useMemo(() => {
+    console.log("Calculating factorial...");
+
+    function fact(n) {
+      return n <= 1 ? 1 : n * fact(n - 1);
+    }
+
+    return fact(number);
+  }, [number]);
+
+  return (
+    <div>
+      <h2>Factorial: {factorial}</h2>
+
+      <button onClick={() => setCount(count + 1)}>
+        Count {count}
+      </button>
+
+      <button onClick={() => setNumber(number + 1)}>
+        Increase Number
+      </button>
+    </div>
+  );
+}
+Benefit
+
+    When count changes:
+
+    component re-renders
+    factorial is NOT recalculated
+
+    It recalculates only when number changes.
+
+Simple Rule to Remember
+
+useCallback → remembers a function
+useMemo → remembers a value
+
+When NOT to Use Them
+
+Do not overuse these hooks.
+
+They should be used only when:
+
+    performance problems exist
+    expensive rendering/calculation happens
+    child re-renders need optimization
+
+    Otherwise, they can make code more complex unnecessarily.

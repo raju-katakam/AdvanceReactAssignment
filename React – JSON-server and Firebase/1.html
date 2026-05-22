@@ -1,0 +1,79 @@
+ 1: What do you mean by RESTful web services?
+  Ans:
+    RESTful web services are web APIs that follow the principles of REST (Representational State Transfer) architecture. They allow communication between a client and a server using standard HTTP methods.
+
+RESTful services are commonly used in web and mobile applications to perform CRUD operations (Create, Read, Update, Delete).
+
+Key Features of RESTful Web Services
+
+1. Uses HTTP Methods
+
+REST APIs use standard HTTP methods:
+
+Method	Purpose
+GET	Retrieve data
+POST	Create new data
+PUT	Update existing data
+DELETE	Remove data
+2. Resource-Based
+
+In REST, everything is treated as a resource and identified using a URL.
+
+Example:
+
+/users
+/users/1
+/products/10
+
+3. Stateless
+
+Each request from the client contains all the information needed by the server.
+The server does not store client session data between requests.
+
+4. Data Format
+
+REST APIs usually exchange data in JSON format, although XML can also be used.
+
+Example JSON response:
+
+{
+  "id": 1,
+  "name": "Raju",
+  "email": "raju@example.com"
+}
+
+Example of REST API Requests
+
+Get all users
+    GET /users
+
+Get single user
+    GET /users/1
+
+Create a new user
+    POST /users
+
+Update user
+    PUT /users/1
+
+Delete user
+    DELETE /users/1
+
+Advantages of RESTful Web Services
+
+    Simple and lightweight
+    Platform independent
+    Scalable
+    Fast communication using HTTP
+    Easy integration with frontend frameworks like React
+    Real-World Example
+
+When a React application fetches user data from a Laravel backend:
+
+fetch("https://api.example.com/users")
+
+The backend returns JSON data through a RESTful API.
+
+In Simple Words
+
+    RESTful web services are APIs that use HTTP methods and URLs to exchange data between client and server in a simple, standardized way.

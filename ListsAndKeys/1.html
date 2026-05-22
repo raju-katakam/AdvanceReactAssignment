@@ -1,0 +1,75 @@
+1: How do you render a list of items in React? Why is it important to use keys
+when rendering lists?
+Ans:
+    In React, lists are usually rendered using the JavaScript map() method.
+        You loop through an array and return JSX for each item.
+
+Example: Rendering a List
+
+function FruitList() {
+  const fruits = ["Apple", "Banana", "Mango"];
+
+  return (
+    <ul>
+      {fruits.map((fruit, index) => (
+        <li key={index}>{fruit}</li>
+      ))}
+    </ul>
+  );
+}
+
+export default FruitList;
+
+
+Why are Keys Important in React?
+
+A key is a special attribute used to uniquely identify elements in a list.
+
+<li key={index}>{fruit}</li>
+
+React uses keys to:
+
+Identify which items changed
+Detect added or removed items
+Update the UI efficiently
+
+Without keys, React may re-render unnecessary elements and performance can decrease.
+
+Best Practice for Keys
+
+Use a unique ID whenever possible.
+
+Better Example
+function StudentList() {
+  const students = [
+    { id: 1, name: "Rahul" },
+    { id: 2, name: "Amit" },
+    { id: 3, name: "Neha" }
+  ];
+
+  return (
+    <ul>
+      {students.map((student) => (
+        <li key={student.id}>
+          {student.name}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default StudentList;
+Why Not Always Use Index as Key?
+
+Using array index as a key can cause problems when:
+
+Items are reordered
+Items are deleted
+Items are inserted
+
+React may update the wrong component because indexes change.
+
+So:
+
+ Prefer unique IDs
+ Use index only for static lists

@@ -1,0 +1,132 @@
+1: What is React Router? How does it handle routing in single-page applications?
+
+Ans:    
+    React Router is a library used in React applications to handle navigation and routing in a Single-Page Application (SPA).
+
+    In a normal website, clicking a link loads a completely new HTML page from the server.
+    But in a React SPA, React Router changes the displayed component without refreshing the entire page.
+
+It helps create applications with multiple pages like:
+
+   * Home page
+   * About page
+   * Contact page
+   * Dashboard page
+
+    while still using a single HTML file.
+
+What is Routing?
+
+    Routing means deciding which component should be displayed based on the URL.
+
+    Example:
+
+    URL     	Component
+    /	          Home
+    /about	      About
+    /contact	  Contact
+
+
+How React Router Works in SPA
+
+React Router uses the browser’s History API to change URLs without reloading the page.
+
+When the URL changes:
+
+    React Router checks the route path.
+    It finds the matching component.
+    Only that component is rendered.
+    The page updates instantly without full refresh.
+
+This makes SPAs:
+
+    Faster
+    Smoother
+    More user-friendly
+    Main Components of React Router
+
+1. BrowserRouter
+
+Wraps the entire application and enables routing.
+
+import { BrowserRouter } from "react-router-dom";
+
+<BrowserRouter>
+  <App />
+</BrowserRouter>
+
+2. Routes
+
+Contains all route definitions.
+
+<Routes>
+  ...
+</Routes>
+
+3. Route
+
+Defines a path and which component should render.
+
+<Route path="/about" element={<About />} />
+4. Link
+
+Used for navigation without page reload.
+
+<Link to="/about">About</Link>
+Complete Example
+import React from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link
+} from "react-router-dom";
+
+function Home() {
+  return <h2>Home Page</h2>;
+}
+
+function About() {
+  return <h2>About Page</h2>;
+}
+
+function Contact() {
+  return <h2>Contact Page</h2>;
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <nav>
+        <Link to="/">Home</Link> |{" "}
+        <Link to="/about">About</Link> |{" "}
+        <Link to="/contact">Contact</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
+
+Features of React Router
+
+Dynamic Routing
+Nested Routes
+Route Parameters
+Navigation without page refresh
+Protected Routes
+Lazy Loading Support
+
+Advantages in Single-Page Applications
+
+Traditional Website	    React SPA with React Router
+Full page reload	    No full reload
+Slower navigation	    Faster navigation
+Server handles routes	React handles routes
+More network requests	Fewer requests

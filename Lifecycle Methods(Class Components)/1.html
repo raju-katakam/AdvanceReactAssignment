@@ -1,0 +1,144 @@
+1: What are lifecycle methods in React class components? Describe the phases of a component’slifecycle.?
+
+Ans:
+    Lifecycle methods in React class components are special methods that get called automatically at different stages of a component’s life. They allow you to run code when a component is created, updated, or removed from the DOM.
+        Phases of a Component Lifecycle
+        React class component lifecycle is divided into 3 main phases:
+
+1. Mounting Phase
+
+This phase occurs when the component is created and inserted into the DOM.
+
+Common Mounting Lifecycle Methods
+constructor()
+Initializes state and binds methods.
+Called first.
+constructor(props) {
+  super(props);
+  this.state = { count: 0 };
+}
+
+render()
+Returns JSX to display UI.
+Required method in class components.
+render() {
+  return <h1>Hello React</h1>;
+}
+
+componentDidMount()
+Called after the component is rendered to the DOM.
+Used for:
+API calls
+Fetching data
+Setting timers
+Adding event listeners
+componentDidMount() {
+  console.log("Component Mounted");
+}
+2. Updating Phase
+
+This phase happens when props or state change.
+
+Common Updating Lifecycle Methods
+shouldComponentUpdate()
+Decides whether the component should re-render.
+Returns true or false.
+shouldComponentUpdate(nextProps, nextState) {
+  return true;
+}
+
+render()
+Re-renders UI when state/props change.
+componentDidUpdate()
+Called after the component updates.
+Commonly used for:
+API calls based on prop changes
+DOM updates
+
+componentDidUpdate(prevProps, prevState) {
+  console.log("Component Updated");
+}
+
+3. Unmounting Phase
+This phase occurs when the component is removed from the DOM.
+
+componentWillUnmount()
+Used for cleanup tasks:
+Clearing timers
+Removing event listeners
+Canceling API requests
+componentWillUnmount() {
+  console.log("Component Unmounted");
+}
+Lifecycle Flow Diagram
+Mounting:
+constructor() → render() → componentDidMount()
+
+Updating:
+shouldComponentUpdate() → render() → componentDidUpdate()
+
+Unmounting:
+componentWillUnmount()
+Example of Lifecycle Methods
+import React, { Component } from "react";
+
+class Example extends Component {
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      count: 0,
+    };
+
+    console.log("Constructor");
+  }
+
+  componentDidMount() {
+    console.log("Component Mounted");
+  }
+
+  componentDidUpdate() {
+    console.log("Component Updated");
+  }
+
+  componentWillUnmount() {
+    console.log("Component Unmounted");
+  }
+
+  render() {
+    return (
+      <div>
+        <h1>Count: {this.state.count}</h1>
+
+        <button
+          onClick={() =>
+            this.setState({ count: this.state.count + 1 })
+          }
+        >
+          Increment
+        </button>
+      </div>
+    );
+  }
+}
+
+export default Example;
+
+Important Notes:
+
+Lifecycle methods are mainly used in class components.
+In modern React, functional components with Hooks like useEffect() are preferred.
+useEffect() can replace:
+componentDidMount
+componentDidUpdate
+componentWillUnmount
+
+Example:
+
+useEffect(() => {
+  console.log("Mounted");
+
+  return () => {
+    console.log("Unmounted");
+  };
+}, []);

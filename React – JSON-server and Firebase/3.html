@@ -1,0 +1,117 @@
+3: How do you fetch data from a Json-server API in React? Explain the role of
+fetch() or axios() in making API requests.
+
+Ans:
+    In React, you can fetch data from a JSON Server API using either the built-in fetch() method or the popular library axios.
+
+Example API:
+
+    http://localhost:3000/users
+
+Example db.json:
+
+        {
+        "users": [
+            { "id": 1, "name": "Raju" },
+            { "id": 2, "name": "Amit" }
+        ]
+        }
+
+Start JSON Server:
+
+    npx json-server --watch db.json --port 3000
+
+
+1. Fetch Data Using fetch()
+
+    fetch() is a built-in JavaScript function used to make HTTP requests.
+
+Example:
+
+import React, { useEffect, useState } from "react";
+
+function Users() {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:3000/users")
+      .then((response) => response.json())
+      .then((data) => setUsers(data))
+      .catch((error) => console.log(error));
+  }, []);
+
+  return (
+    <div>
+      <h2>User List</h2>
+
+      {users.map((user) => (
+        <p key={user.id}>{user.name}</p>
+      ))}
+    </div>
+  );
+}
+
+export default Users;
+
+
+How fetch() Works?:
+
+    Sends an HTTP request to the API.
+    Receives the response.
+
+    Converts response into JSON using:
+    response.json()
+
+    Stores data into state using setUsers().
+
+
+2. Fetch Data Using axios()
+
+    Axios is a third-party library used for API requests.
+
+Install axios:
+
+    npm install axios
+Example:
+
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+
+function Users() {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    axios
+      .get("http://localhost:3000/users")
+      .then((response) => {
+        setUsers(response.data);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, []);
+
+  return (
+    <div>
+      <h2>User List</h2>
+
+      {users.map((user) => (
+        <p key={user.id}>{user.name}</p>
+      ))}
+    </div>
+  );
+}
+
+export default Users;
+
+
+Role of fetch() and axios()
+
+Feature	                fetch()	                        axios()
+
+Type	                Built-in JavaScript API	        External library
+JSON Conversion	        Manual (response.json())	    Automatic
+Error Handling	        Manual	                        Easier
+Request Timeout	        Not built-in	                Supported
+Interceptors	        No	                            Yes
+Simpler Syntax	        Moderate	                    Easy

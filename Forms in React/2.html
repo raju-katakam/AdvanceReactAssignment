@@ -1,0 +1,103 @@
+ 2: What is the difference between controlled and uncontrolled components in
+React?
+Ans:
+
+In React, form elements can be handled in two ways:
+
+1. Controlled Components
+
+A controlled component is a form element whose value is controlled by React state using useState.
+
+React controls the input value.
+The value is updated using onChange.
+Recommended in most React applications.
+
+Example
+
+import React, { useState } from "react";
+
+function ControlledForm() {
+  const [name, setName] = useState("");
+
+  return (
+    <div>
+      <input
+        type="text"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+
+      <p>Name: {name}</p>
+    </div>
+  );
+}
+
+export default ControlledForm;
+Features
+Single source of truth = React state
+Easy validation and form handling
+Better control over user input
+Real-time updates
+2. Uncontrolled Components
+
+An uncontrolled component stores form data inside the DOM itself instead of React state.
+
+React does not control the input value.
+Uses ref to access the value.
+Similar to traditional HTML forms.
+
+Example
+
+import React, { useRef } from "react";
+
+function UncontrolledForm() {
+  const inputRef = useRef();
+
+  const handleSubmit = () => {
+    alert(inputRef.current.value);
+  };
+
+  return (
+    <div>
+      <input type="text" ref={inputRef} />
+
+      <button onClick={handleSubmit}>
+        Submit
+      </button>
+    </div>
+  );
+}
+
+export default UncontrolledForm;
+
+Features:
+
+Less code for simple forms
+Direct DOM access
+Useful for quick integrations
+Harder to validate/manage large forms
+
+Key Differences
+Controlled Component	    Uncontrolled Component
+Data stored in React state	Data stored in DOM
+Uses useState	            Uses useRef
+React controls input	    DOM controls input
+Easier validation	        Harder validation
+Real-time updates	        Access value when needed
+Preferred in React apps	    Used for simple cases
+
+Which One Should You Use?
+
+Use controlled components for:
+
+Form validation
+Dynamic forms
+Real-time UI updates
+Large applications
+
+Use uncontrolled components for:
+
+Simple forms
+Quick prototypes
+File inputs
+Direct DOM integrations

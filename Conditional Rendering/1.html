@@ -1,0 +1,104 @@
+1: What is conditional rendering in React? How can you conditionally render
+elements in a React component?
+
+Ans:    
+    Conditional rendering in React means displaying different UI elements based on a condition.
+        It works like JavaScript conditions (if, else, ternary operator, &&) but inside JSX.
+
+        React allows you to render components or elements only when certain conditions are true.
+    
+
+Ways to Conditionally Render in React
+
+1. Using if...else
+
+function Greeting(props) {
+  if (props.isLoggedIn) {
+    return <h1>Welcome User!</h1>;
+  } else {
+    return <h1>Please Login</h1>;
+  }
+}
+Example
+<Greeting isLoggedIn={true} />
+
+Output:
+
+Welcome User!
+2. Using Ternary Operator (? :)
+
+Used for simple conditions.
+
+function App() {
+  const isLoggedIn = true;
+
+  return (
+    <div>
+      {isLoggedIn ? <h1>Welcome Back!</h1> : <h1>Please Login</h1>}
+    </div>
+  );
+}
+3. Using Logical AND (&&)
+
+Used when you want to show something only if the condition is true.
+
+function Notification() {
+  const hasMessage = true;
+
+  return (
+    <div>
+      {hasMessage && <p>You have new messages!</p>}
+    </div>
+  );
+}
+
+If hasMessage is false, nothing is rendered.
+
+4. Storing JSX in a Variable
+
+function UserStatus() {
+  const isAdmin = true;
+
+  let message;
+
+  if (isAdmin) {
+    message = <h2>Admin Panel</h2>;
+  } else {
+    message = <h2>User Panel</h2>;
+  }
+
+  return <div>{message}</div>;
+}
+
+Why Conditional Rendering is Useful
+
+Conditional rendering helps to:
+
+Show/hide elements
+Display loading messages
+Handle authentication UI
+Show errors or success messages
+Render different components dynamically
+Example with Button Click
+import React, { useState } from "react";
+
+function App() {
+  const [isVisible, setIsVisible] = useState(false);
+
+  return (
+    <div>
+      <button onClick={() => setIsVisible(!isVisible)}>
+        Toggle Message
+      </button>
+
+      {isVisible && <h2>Hello React!</h2>}
+    </div>
+  );
+}
+
+export default App;
+
+Here:
+
+Clicking the button changes state.
+The message appears/disappears conditionally.

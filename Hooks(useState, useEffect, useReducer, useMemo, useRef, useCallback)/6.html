@@ -1,0 +1,143 @@
+What is useRef ? How to work in react app?
+   Ans:
+        useRef is a React Hook that lets you:
+            Store a mutable value that does not cause re-rendering when changed.
+            Access and interact with DOM elements directly.
+
+    Syntax
+        const refName = useRef(initialValue)
+
+        It returns an object like:
+
+            {
+            current: initialValue
+            }
+
+    Why useRef is used?
+
+      Common uses of useRef:
+
+       * Access input fields or DOM elements
+       * Store previous values
+       * Store timers/interval IDs
+       * Avoid unnecessary re-renders
+       * Persist values between renders
+
+    1. Accessing DOM Elements Example
+        Focus an Input Field
+
+        import React, { useRef } from "react";
+
+            function InputFocus() {
+            const inputRef = useRef(null);
+
+            const focusInput = () => {
+                inputRef.current.focus();
+            };
+
+            return (
+                <div>
+                <input type="text" ref={inputRef} />
+                <button onClick={focusInput}>Focus Input</button>
+                </div>
+            );
+            }
+
+            export default InputFocus;
+
+    How it works
+        useRef(null) creates a reference.
+        ref={inputRef} connects the input element.
+        React stores the DOM element inside:
+
+        inputRef.current
+
+    Calling:
+        inputRef.current.focus()
+
+
+2. Store Value Without Re-render
+
+    Unlike useState, changing a ref value does NOT re-render the component.
+
+Example:
+     
+    import React, { useRef, useState } from "react";
+
+        function Counter() {
+        const countRef = useRef(0);
+        const [stateCount, setStateCount] = useState(0);
+
+        const increaseRef = () => {
+            countRef.current += 1;
+            console.log("Ref Count:", countRef.current);
+        };
+
+        const increaseState = () => {
+            setStateCount(stateCount + 1);
+        };
+
+        return (
+            <div>
+            <h2>State Count: {stateCount}</h2>
+            <h2>Ref Count: {countRef.current}</h2>
+
+            <button onClick={increaseState}>
+                Increase State
+            </button>
+
+            <button onClick={increaseRef}>
+                Increase Ref
+            </button>
+            </div>
+        );
+        }
+
+        export default Counter;
+
+
+3. Store Previous Value Example
+
+import React, { useEffect, useRef, useState } from "react";
+
+function PreviousValue() {
+  const [count, setCount] = useState(0);
+  const prevCount = useRef();
+
+  useEffect(() => {
+    prevCount.current = count;
+  }, [count]);
+
+  return (
+    <div>
+      <h2>Current: {count}</h2>
+      <h2>Previous: {prevCount.current}</h2>
+
+      <button onClick={() => setCount(count + 1)}>
+        Increment
+      </button>
+    </div>
+  );
+}
+
+export default PreviousValue;
+
+
+When to use useRef
+
+Use useRef when:
+
+    You need DOM access
+    You want to keep values between renders
+    You don't want re-rendering
+    You need timers or previous values
+
+Avoid using it for UI data that should update the screen — use useState instead.
+
+        Real-world Uses
+        Auto focus input
+        Video play/pause control
+        Form field access
+        Scroll to section
+        Store interval IDs
+        Store previous API response

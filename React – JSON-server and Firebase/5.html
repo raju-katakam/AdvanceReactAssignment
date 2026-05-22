@@ -1,0 +1,105 @@
+5: Discuss the importance of handling errors and loading states when working
+withAPIs in React
+
+Ans:
+
+   When working with APIs in React, handling loading states and error states is very important because API requests take time and may fail due to network or server issues.
+
+Why Loading States Are Important
+
+    When data is being fetched from an API, the user should know that the application is working.
+
+Without a loading state:
+
+    The page may look blank
+    Users may think the app is broken
+    Poor user experience
+Example of Loading State
+    if (loading) {
+    return <h2>Loading...</h2>;
+    }
+
+Benefits
+
+    Improves user experience
+    Gives feedback to users
+    Makes applications feel responsive
+    Prevents confusion
+    Why Error Handling Is Important
+
+API requests can fail because of:
+
+    No internet connection
+    Server errors
+    Wrong API URL
+    Timeout issues
+    Unauthorized access
+
+If errors are not handled:
+
+    App may crash
+    Users won’t know what happened
+    Debugging becomes difficult
+
+Example of Error Handling
+
+if (error) {
+  return <h2>Error: {error}</h2>;
+}
+
+Benefits:
+
+    Prevents application crashes
+    Displays meaningful error messages
+    Helps developers debug issues
+    Improves reliability of the application
+    Complete Example in React
+    import React, { useEffect, useState } from "react";
+
+function Users() {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch data");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setUsers(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        setError(err.message);
+        setLoading(false);
+      });
+  }, []);
+
+  // Loading State
+  if (loading) {
+    return <h2>Loading...</h2>;
+  }
+
+  // Error State
+  if (error) {
+    return <h2>Error: {error}</h2>;
+  }
+
+  return (
+    <div>
+      <h1>User List</h1>
+
+      {users.map((user) => (
+        <div key={user.id}>
+          <p>{user.name}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default Users;

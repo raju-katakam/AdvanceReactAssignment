@@ -1,0 +1,120 @@
+1: What is the Context API in React? How is it used to manage global state across
+multiple components?
+
+Ans:
+    The Context API in React is a built-in feature used to share data (global state) between components without passing props manually through every level of the component tree.
+
+It helps avoid “prop drilling”, where props are passed from parent → child → grandchild repeatedly.
+
+Why Context API is Used
+
+Context API is useful for sharing:
+
+User authentication data
+Theme (dark/light mode)
+Language settings
+Shopping cart data
+Global app settings
+
+across many components.
+
+Main Parts of Context API
+
+React Context API has 3 main parts:
+
+createContext()
+Provider
+useContext()
+Step-by-Step Example
+Step 1: Create Context
+// UserContext.js
+import { createContext } from "react";
+
+const UserContext = createContext();
+
+export default UserContext;
+
+Step 2: Provide Data Globally
+// App.js
+import React, { useState } from "react";
+import UserContext from "./UserContext";
+import Home from "./Home";
+
+function App() {
+  const [user, setUser] = useState("Raju");
+
+  return (
+    <UserContext.Provider value={{ user, setUser }}>
+      <Home />
+    </UserContext.Provider>
+  );
+}
+
+export default App;
+
+Explanation
+
+Provider makes data available to all child components.
+value prop contains global state.
+
+Step 3: Access Data in Any Component
+// Home.js
+import React from "react";
+import Profile from "./Profile";
+
+function Home() {
+  return (
+    <div>
+      <h1>Home Component</h1>
+      <Profile />
+    </div>
+  );
+}
+
+export default Home;
+
+// Profile.js
+    import React, { useContext } from "react";
+    import UserContext from "./UserContext";
+
+function Profile() {
+  const { user } = useContext(UserContext);
+
+  return (
+    <div>
+      <h2>Welcome {user}</h2>
+    </div>
+  );
+}
+
+export default Profile;
+
+Output:
+    Welcome Raju
+
+Even though Profile is deeply nested, it can directly access global data using useContext().
+
+Flow of Context API
+createContext()
+       ↓
+Provider stores global data
+       ↓
+Child components use useContext()
+Advantages of Context API
+
+✅ Avoids prop drilling
+✅ Easy global state management
+✅ Built into React
+✅ Cleaner code structure
+✅ Good for small and medium applications
+
+Limitations
+
+❌ Not ideal for very large applications with complex state logic
+❌ Frequent updates may cause unnecessary re-renders
+
+For large-scale apps, developers often use:
+
+Redux
+Zustand
+Recoil

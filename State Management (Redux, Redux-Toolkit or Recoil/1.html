@@ -1,0 +1,183 @@
+1: What is Redux, and why is it used in React applications? Explain the core
+concepts of actions, reducers, and the store
+
+Ans:
+
+    Redux is a state management library used in React applications to manage and share data (state) between components.
+
+    Normally in React, state is managed inside individual components using useState. But when many components need the same data, passing props from parent to child becomes difficult. This problem is called prop drilling.
+
+    Redux solves this by storing all shared data in one centralized store.
+
+    Why Redux is Used in React Applications
+
+Redux is used to:
+
+Manage global application state
+Share data between multiple components
+Avoid prop drilling
+Make state changes predictable
+Simplify debugging and testing
+
+Examples:
+
+    User authentication
+    Shopping cart data
+    Theme settings
+    Counter applications
+    API data management
+    Core Concepts of Redux.
+
+Redux mainly has 3 core concepts:
+
+    Actions
+    Reducers
+    Store
+
+1. Actions
+
+    Actions are plain JavaScript objects that describe what happened in the application.
+
+    An action must contain a type property.
+
+Example:
+
+{
+  type: "INCREMENT"
+}
+
+Action with Payload
+
+{
+  type: "ADD_USER",
+  payload: {
+    name: "Raju"
+  }
+}
+
+Action Creator
+
+    const increment = () => {
+    return {
+        type: "INCREMENT"
+    };
+    };
+
+2. Reducers
+
+    A reducer is a function that decides how the state should change based on the action.
+
+It takes:
+Current state
+Action
+
+and returns:
+
+New updated state
+
+Syntax
+    const reducer = (state, action) => {
+    return newState;
+    };
+
+Example
+    const initialState = {
+    count: 0
+    };
+
+const counterReducer = (state = initialState, action) => {
+
+  switch(action.type) {
+
+    case "INCREMENT":
+      return {
+        ...state,
+        count: state.count + 1
+      };
+
+    case "DECREMENT":
+      return {
+        ...state,
+        count: state.count - 1
+      };
+
+    default:
+      return state;
+  }
+};
+
+3. Store
+
+    The store is the central place where the complete application state is stored.
+
+    It connects actions and reducers together.
+
+Create Store
+
+import { createStore } from "redux";
+
+const store = createStore(counterReducer);
+Access State
+console.log(store.getState());
+Dispatch Action
+store.dispatch({ type: "INCREMENT" });
+Redux Data Flow
+
+Redux follows a one-way data flow:
+
+User clicks button
+Action is dispatched
+Reducer receives action
+State updates in Store
+UI re-renders automatically
+Simple Redux Flow Diagram
+Component
+   ↓
+Dispatch Action
+   ↓
+Reducer
+   ↓
+Store Updates State
+   ↓
+UI Re-renders
+Example in React
+import { useSelector, useDispatch } from "react-redux";
+
+function Counter() {
+
+  const count = useSelector((state) => state.count);
+
+  const dispatch = useDispatch();
+
+  return (
+    <div>
+      <h1>{count}</h1>
+
+      <button onClick={() => dispatch({ type: "INCREMENT" })}>
+        Increment
+      </button>
+
+      <button onClick={() => dispatch({ type: "DECREMENT" })}>
+        Decrement
+      </button>
+    </div>
+  );
+}
+
+Advantages of Redux
+Centralized state management
+Predictable state updates
+Easy debugging
+Better for large applications
+Easier state sharing
+Disadvantages of Redux
+More boilerplate code
+Complex for small apps
+Requires understanding of Redux flow
+Redux Toolkit (Modern Redux)
+
+Today most React apps use Redux Toolkit because it reduces boilerplate and simplifies Redux code.
+
+Example:
+
+import { configureStore, createSlice } from "@reduxjs/toolkit";

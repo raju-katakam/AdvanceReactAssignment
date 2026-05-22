@@ -1,0 +1,123 @@
+ 2: What problems did hooks solve in React development? Why are hooks
+considered an important addition to React?
+
+Ans:
+        React Hooks were introduced in React 16.8 to solve several problems that developers faced while working with class components.
+
+ Problems Hooks Solved
+
+    1. Complex Class Components
+
+    Before hooks, state and lifecycle features were only available in class components.
+
+    Class components often became large and difficult to manage because related logic was split across lifecycle methods.
+
+    Example:
+
+    Data fetching in componentDidMount()
+    Cleanup in componentWillUnmount()
+    Update logic in componentDidUpdate()
+
+    Hooks allow related logic to stay together inside one function.
+        useEffect(() => {
+        fetchData();
+
+        return () => {
+            cleanup();
+        };
+        }, []);
+
+2. Reusing Stateful Logic
+
+        Before hooks, developers reused logic using:
+
+        Higher-Order Components (HOCs)
+        Render Props
+
+        These patterns made code harder to read and created “wrapper hell”.
+
+        Hooks solved this by allowing reusable custom hooks.
+
+        function useCounter() {
+        const [count, setCount] = useState(0);
+
+        const increment = () => setCount(count + 1);
+
+        return { count, increment };
+        }
+
+    Now the same logic can be reused in multiple components.
+
+3. Confusing this Keyword in Classes
+
+    In class components, developers had to bind methods manually.
+
+    this.handleClick = this.handleClick.bind(this);
+
+    Hooks work with functional components, so there is no this keyword confusion.
+
+    const handleClick = () => {
+    console.log("Clicked");
+    };
+
+4. Better Code Readability
+
+    Hooks make components shorter and easier to understand.
+
+    Class Component:
+
+    class Counter extends React.Component {
+    state = { count: 0 };
+
+    render() {
+        return <h1>{this.state.count}</h1>;
+    }
+    }
+
+Functional Component with Hooks:
+
+        function Counter() {
+        const [count, setCount] = useState(0);
+
+        return <h1>{count}</h1>;
+        }
+
+    Why Hooks Are Important in React
+        ✔ Functional Components Became Powerful
+
+        Hooks allow functional components to use:
+
+        State
+        Lifecycle features
+        Context
+        Refs
+
+        without writing classes.
+    
+    ✔ Cleaner and Reusable Code
+
+        Custom hooks help organize and reuse logic efficiently.
+
+        Example:
+
+        useFetch()
+        useAuth()
+        useForm()
+
+    ✔ Easier Maintenance
+
+        Hooks separate logic by feature instead of lifecycle method, making applications easier to maintain.
+
+✔ Better Performance Optimization
+
+    Hooks like:
+
+    useMemo()
+    useCallback()
+    React.memo()
+
+    help optimize rendering performance.
+
+✔ Simpler Learning Curve
+
+        Functional programming style is generally easier to learn than React class lifecycle methods.

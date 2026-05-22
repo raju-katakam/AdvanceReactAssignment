@@ -1,0 +1,94 @@
+3: Why do you need to bind event handlers in class components?
+
+Ans:
+    In React class components, event handlers often need to be bound so that the this keyword correctly refers to the component instance.
+
+Without binding, this inside the event handler becomes undefined when the function is used as a callback.
+
+Example Without Binding
+import React, { Component } from "react";
+
+class Counter extends Component {
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      count: 0
+    };
+  }
+
+  increment() {
+    this.setState({
+      count: this.state.count + 1
+    });
+  }
+
+  render() {
+    return (
+      <div>
+        <h2>{this.state.count}</h2>
+        <button onClick={this.increment}>Increment</button>
+      </div>
+    );
+  }
+}
+
+export default Counter;
+Problem
+
+When the button is clicked, React calls increment() as a normal function, so this is not connected to the component.
+
+This causes an error like:
+
+Cannot read properties of undefined
+Correct Way: Bind in Constructor
+import React, { Component } from "react";
+
+class Counter extends Component {
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      count: 0
+    };
+
+    // Binding the event handler
+    this.increment = this.increment.bind(this);
+  }
+
+  increment() {
+    this.setState({
+      count: this.state.count + 1
+    });
+  }
+
+  render() {
+    return (
+      <div>
+        <h2>{this.state.count}</h2>
+        <button onClick={this.increment}>Increment</button>
+      </div>
+    );
+  }
+}
+
+export default Counter;
+Alternative: Arrow Function
+
+Arrow functions automatically keep the correct this.
+
+increment = () => {
+  this.setState({
+    count: this.state.count + 1
+  });
+};
+
+Then no constructor binding is needed.
+
+Why Binding Is Needed
+JavaScript class methods are not bound automatically.
+Binding ensures this refers to the current React component.
+It allows access to:
+this.state
+this.props
+this.setState()

@@ -1,0 +1,128 @@
+2: Explain the purpose of componentDidMount(), componentDidUpdate(),
+and componentWillUnmount().?
+
+Ans:
+    In React class components, lifecycle methods allow you to run code at specific stages of a component’s life.
+
+1. componentDidMount()
+
+This method is called once after the component is rendered to the DOM.
+
+Purpose
+
+Used for:
+
+    API calls
+    Fetching data
+    Setting up timers
+    Adding event listeners
+
+Example
+
+class User extends React.Component {
+  componentDidMount() {
+    console.log("Component mounted");
+
+    // API call example
+    fetch("https://jsonplaceholder.typicode.com/users/1")
+      .then(res => res.json())
+      .then(data => console.log(data));
+  }
+
+  render() {
+    return <h1>User Component</h1>;
+  }
+}
+
+When it runs
+
+After the first render only
+
+
+2. componentDidUpdate()
+
+This method is called after the component updates because of changes in props or state.
+
+Purpose
+
+Used for:
+
+Reacting to state/prop changes
+API calls based on updates
+Updating the DOM
+Example
+class Counter extends React.Component {
+  state = {
+    count: 0
+  };
+
+  componentDidUpdate(prevProps, prevState) {
+    if (prevState.count !== this.state.count) {
+      console.log("Count updated:", this.state.count);
+    }
+  }
+
+  render() {
+    return (
+      <div>
+        <h1>{this.state.count}</h1>
+
+        <button
+          onClick={() =>
+            this.setState({ count: this.state.count + 1 })
+          }
+        >
+          Increment
+        </button>
+      </div>
+    );
+  }
+}
+
+Important
+
+Always compare previous and current values before calling setState() inside componentDidUpdate() to avoid infinite loops.
+
+When it runs
+After every update (state or props change)
+
+3. componentWillUnmount()
+
+This method is called just before the component is removed from the DOM.
+
+Purpose
+
+Used for cleanup tasks:
+
+Clearing timers
+Removing event listeners
+Canceling API subscriptions
+Example
+class Timer extends React.Component {
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      console.log("Running...");
+    }, 1000);
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.timer);
+    console.log("Component removed");
+  }
+
+  render() {
+    return <h1>Timer Component</h1>;
+  }
+}
+
+When it runs
+Right before component destruction/removal
+
+Summary Table
+
+Lifecycle Method	    Purpose	When Called            When Called
+componentDidMount()	    Initial setup, API calls	After first render
+componentDidUpdate()	Respond to updates	        After every update
+componentWillUnmount()	Cleanup resources	        Before component removal
+
+These methods are mainly used in React class components. In functional components, similar behavior is handled using the useEffect() hook in React.

@@ -1,0 +1,122 @@
+2: Explain how createContext() and useContext() are used in React for
+sharing state
+
+Ans:
+    In React, createContext() and useContext() are used together to share data (state, functions, themes, user info, etc.) between components without passing props manually through every level.
+
+This is called the Context API.
+
+1. createContext()
+
+createContext() creates a Context object.
+
+import { createContext } from "react";
+
+const UserContext = createContext();
+
+This context can now store and share data globally.
+
+2. Provider
+
+Every Context object has a Provider component.
+
+The Provider is used to wrap components that need access to shared data.
+
+<UserContext.Provider value={data}>
+   <App />
+</UserContext.Provider>
+
+The value prop contains the data you want to share.
+
+3. useContext()
+
+useContext() is a React Hook used to access the shared context data inside any component.
+
+const value = useContext(UserContext);
+Complete Example
+Step 1: Create Context
+// UserContext.js
+import { createContext } from "react";
+
+const UserContext = createContext();
+
+export default UserContext;
+Step 2: Provide Context
+// App.js
+import React from "react";
+import UserContext from "./UserContext";
+import Home from "./Home";
+
+function App() {
+
+  const user = "Raju";
+
+  return (
+    <UserContext.Provider value={user}>
+      <Home />
+    </UserContext.Provider>
+  );
+}
+
+export default App;
+Step 3: Use Context in Child Component
+// Home.js
+import React from "react";
+import Profile from "./Profile";
+
+function Home() {
+  return <Profile />;
+}
+
+export default Home;
+// Profile.js
+import React, { useContext } from "react";
+import UserContext from "./UserContext";
+
+function Profile() {
+
+  const user = useContext(UserContext);
+
+  return (
+    <div>
+      <h1>Welcome {user}</h1>
+    </div>
+  );
+}
+
+export default Profile;
+Output
+Welcome Raju
+Why use Context API?
+
+Without Context API:
+
+App → Home → Profile → Child → Data
+
+You must pass props through every component (prop drilling).
+
+With Context API:
+
+App → Any Component can access shared data directly
+Common Uses of Context API
+User Authentication
+Theme (Dark/Light mode)
+Language settings
+Shopping cart data
+Global state management
+Advantages
+Avoids prop drilling
+Cleaner code
+Easier state sharing
+Useful for global data
+Important Note
+
+Context API is good for medium-level global state management.
+
+For very large applications, libraries like:
+
+Redux
+Zustand
+Recoil
+
+are often used for better scalability.

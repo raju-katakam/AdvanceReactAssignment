@@ -1,0 +1,77 @@
+2: What are keysin React, and what happens if you do not provide a unique key?
+
+Ans:
+In React, keys are special attributes used to uniquely identify elements in a list. They help React track which items have changed, been added, or removed during re-rendering.
+
+Example of Keys in React
+function FruitList() {
+  const fruits = ["Apple", "Banana", "Orange"];
+
+  return (
+    <ul>
+      {fruits.map((fruit, index) => (
+        <li key={index}>{fruit}</li>
+      ))}
+    </ul>
+  );
+}
+
+Here, key={index} gives each <li> a unique identity.
+
+Why Are Keys Important?
+
+React uses keys to improve performance and correctly update the UI.
+
+When a list changes:
+
+React compares old and new elements.
+Keys help React identify which item belongs to which component.
+This avoids unnecessary re-rendering.
+What Happens If You Do Not Provide a Unique Key?
+
+If keys are missing or not unique:
+
+1. React Shows a Warning
+
+Example warning:
+
+Warning: Each child in a list should have a unique "key" prop.
+2. Incorrect UI Updates Can Happen
+
+React may:
+
+Re-render the wrong items
+Lose component state
+Cause unexpected behavior in forms or dynamic lists
+
+Example:
+
+Removing one item from a list may cause another item's data to shift incorrectly.
+Bad Example (No Key)
+{fruits.map((fruit) => (
+  <li>{fruit}</li>
+))}
+
+This produces a warning.
+
+Best Practice
+
+Use a stable and unique value such as an ID:
+
+const users = [
+  { id: 1, name: "Raju" },
+  { id: 2, name: "Amit" }
+];
+
+<ul>
+  {users.map((user) => (
+    <li key={user.id}>{user.name}</li>
+  ))}
+</ul>
+
+Important Note
+
+    Using index as a key is acceptable only when:
+    The list will never change order
+    Items are not added or removed dynamically
+    Otherwise, prefer unique IDs.

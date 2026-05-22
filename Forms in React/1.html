@@ -1,0 +1,90 @@
+1: How do you handle forms in React? Explain the concept of controlled components.
+
+Ans:
+    In React, forms are handled using state to manage user input. React provides a way to keep form data synchronized with the component state, which is called a controlled component approach.
+
+    What are Controlled Components?
+
+A controlled component is a form element whose value is controlled by React state.
+
+Instead of the browser managing the form data, React stores the form values in the component’s state and updates them using event handlers like onChange.
+
+Flow of a Controlled Component
+
+1.User types in the input field.
+2.onChange event triggers.
+3.State updates using setState or useState.
+4.Updated state is displayed in the input field.
+
+Example of a Controlled Form Component
+import React, { useState } from "react";
+
+function LoginForm() {
+  const [name, setName] = useState("");
+
+  const handleChange = (event) => {
+    setName(event.target.value);
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    alert("Submitted Name: " + name);
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <label>Name:</label>
+      
+      <input
+        type="text"
+        value={name}
+        onChange={handleChange}
+      />
+
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
+export default LoginForm;
+
+Explanation
+
+useState("")
+
+Creates a state variable name to store the input value.
+
+const [name, setName] = useState("");
+value={name}
+
+The input field value comes from React state.
+
+value={name}
+onChange
+
+Updates the state whenever the user types.
+
+onChange={handleChange}
+event.preventDefault()
+
+Prevents the page from refreshing when the form is submitted.
+
+event.preventDefault();
+
+Advantages of Controlled Components:
+
+    Easy form validation
+    Better control over form data
+    Real-time input handling
+    Easier debugging
+    Predictable behavior
+
+Uncontrolled Components (Opposite Concept)
+
+In uncontrolled components, form data is handled by the DOM itself using ref.
+
+Example:
+
+const inputRef = useRef();
+
+Controlled components are preferred in most React applications because they provide better control and maintainability.
