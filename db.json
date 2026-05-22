@@ -1,0 +1,25 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Raju",
+      "email": "raju@gmail.com"
+    },
+    {
+      "id": "2",
+      "name": "Amit",
+      "email": "amit@gmail.com"
+    }
+  ],
+  "employee": [
+    {
+      "name": "rana",
+      "desg": "react",
+      "email": "rana@gmail.com",
+      "exp": "4",
+      "eimage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyW2MAFrFnfa_bT1jSttLbmvfotJcqQyCCGg&s",
+      "id": "31YMhT8hmCw"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
